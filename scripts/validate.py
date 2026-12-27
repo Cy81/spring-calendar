@@ -15,7 +15,7 @@ SEASONS = {"春招", "秋招", "暑期实习", "日常实习"}
 BATCHES = {"提前批", "正式批", "滚动招聘", "实习"}
 SOURCE_TYPES = {"官方", "高校就业网", "新闻媒体", "其他"}
 ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
-CODE_RE = re.compile(r"^[A-Z0-9]+$")
+CODE_RE = re.compile(r"^[A-Za-z0-9]{4,24}$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
@@ -105,8 +105,8 @@ def validate_data(data: dict[str, Any]) -> list[str]:
 
         referral = item.get("referral_code", "")
         if referral:
-            if not isinstance(referral, str) or not 4 <= len(referral) <= 24 or not CODE_RE.fullmatch(referral):
-                errors.append(f"{label}：referral_code 只能包含大写字母和数字，长度需为 4~24")
+            if not isinstance(referral, str) or not CODE_RE.fullmatch(referral):
+                errors.append(f"{label}：referral_code 只能包含字母和数字，长度需为 4~24")
 
         events = item.get("events", [])
         if not isinstance(events, list):

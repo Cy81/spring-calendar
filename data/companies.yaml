@@ -177,3 +177,79 @@ companies:
     verified: true
     updated_at: "2026-12-27"
     note: "2027 届暑期实习，面向 2026-09 至 2027-08 毕业。"
+
+  - id: jd-2027
+    company: 京东
+    industry: 互联网
+    season: 秋招
+    batch: 正式批
+    cities: []
+    positions: [采销, 物流, 技术, 产品, 运营, 设计, 金融]
+    start_date: "2026-08-03"
+    end_date: ""
+    events: []
+    apply_url: https://campus.jd.com
+    referral_code: ""
+    referral_note: ""
+    source_url: http://news.qq.com/rain/a/20260803A04UVJ00
+    source_type: 新闻媒体
+    verified: true
+    updated_at: "2026-12-27"
+    note: "2027 年度校招 2026-08-03 起网申，面向 2027 届本科/硕博；9 月起进校宣讲。"
+
+  - id: xiaomi-2027
+    company: 小米
+    industry: 硬件/科技
+    season: 秋招
+    batch: 正式批
+    cities: []
+    positions: [产品, 研发, 管培生]
+    start_date: "2026-09-08"
+    end_date: "2026-12-31"
+    events: []
+    apply_url: ""
+    referral_code: 84SRDTH
+    referral_note: "UCSD 职业中心刊登的 2027 校招内推码"
+    source_url: https://career.rady.ucsd.edu/jobs/xiaomi-technology-xiaomi-2027-campus-recruitment-with-referral-code/
+    source_type: 高校就业网
+    verified: true
+    updated_at: "2026-12-27"
+    note: "2027 校招（含管培生/产品/研发），招聘开始 2026-09-08，刊登截止 2026-12-31；社区另有多个内推码，以官方投递页为准。"
+
+  - id: netease-games-2027
+    company: 网易互娱
+    industry: 游戏
+    season: 秋招
+    batch: 正式批
+    cities: [广州, 杭州, 上海]
+    positions: [游戏策划, 游戏研发, 艺术设计, 用户体验, 产品策划, 项目管理]
+    start_date: "2026-11-20"
+    end_date: ""
+    events: []
+    apply_url: "https://campus.game.163.com?referralCode=tAGJ4Zx"
+    referral_code: tAGJ4Zx
+    referral_note: "网申时【是否内推】选「是」并填写内推码"
+    source_url: "https://jy.cumtb.edu.cn/Zhaopin/xiaozhao.html?id=bb28d8f2-be7f-42cb-b0e4-a89a048f7ee4&%20type=1"
+    source_type: 高校就业网
+    verified: true
+    updated_at: "2026-12-27"
+    note: "2027 届秋招倒计时；可同时投递 2 个志愿，志愿进入流程前可修改；岗位近期陆续关闭，尽快网申。"
+
+  - id: pdd-2027
+    company: 拼多多
+    industry: 互联网
+    season: 秋招
+    batch: 正式批
+    cities: []
+    positions: [研发, 非研发]
+    start_date: "2026-12-21"
+    end_date: ""
+    events: []
+    apply_url: "https://careers.pddglobalhr.com/campus/grad?t=d4uXp0DTqq"
+    referral_code: d4uXp0DTqq
+    referral_note: "内推链接已带内推码"
+    source_url: https://leetcode.cn/discuss/topic/pinduoduo/
+    source_type: 其他
+    verified: true
+    updated_at: "2026-12-27"
+    note: "2027 届校招，2026.9–2027.8 毕业可投；研发类部分岗位免技术笔试；内推帖发布 2026-12-21（非官方网申起始日）。"

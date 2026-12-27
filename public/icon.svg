@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title>春招时间线日历图标</title>
+  <rect x="8" y="12" width="48" height="44" rx="8" fill="#b65331"/>
+  <rect x="14" y="22" width="36" height="28" rx="3" fill="#fffdf9"/>
+  <path d="M18 8v12M46 8v12M19 31h8M31 31h8M19 40h8M31 40h8" stroke="#b65331" stroke-width="4" stroke-linecap="round"/>
+</svg>
