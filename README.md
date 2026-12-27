@@ -2,12 +2,19 @@
 
 这是一个个人开源项目，整理 2027 届春招、校招和暑期实习的时间线与内推码，提供可筛选的离线静态网页和可订阅的 `.ics` 日历。页面信息来自公开渠道，仅用于求职信息汇总。
 
+在线地址：<https://cy81.github.io/spring-calendar/>　源码仓库：<https://github.com/Cy81/spring-calendar>
+
+[![CI](https://github.com/Cy81/spring-calendar/actions/workflows/ci.yml/badge.svg)](https://github.com/Cy81/spring-calendar/actions/workflows/ci.yml)
+
 ## 功能
 
 - 按招聘季、批次、状态、岗位方向、关键词和内推码筛选
 - 筛选条件同步写入 URL，支持复制分享和刷新后恢复
 - 根据本地日期显示进行中、即将开始和已结束状态
 - 一键复制内推码，下载全部日历或单条「加入日历」的公司日历
+- 「我的投递」本地记录，支持只看已投公司
+- PWA 离线访问与安装
+- 跟随系统的深色模式
 - 提供 iPhone、Android、Outlook 和电脑端日历订阅说明
 - Python 标准库加 PyYAML 生成 JSON、离线数据脚本和 RFC 5545 日历
 - GitHub Actions CI 自动校验、构建和测试，并部署到 GitHub Pages
@@ -21,6 +28,9 @@ scripts/build.py             静态文件和日历构建
 public/index.html            页面入口
 public/app.js                页面交互
 public/styles.css            页面样式
+public/manifest.webmanifest  PWA 配置
+public/sw.js                 Service Worker 离线缓存
+public/icon.svg              PWA 日历图标
 public/ics/                  单家公司日历
 tests/test_build.py          构建与校验测试
 .github/workflows/ci.yml     Pull Request / push 持续集成
@@ -59,6 +69,7 @@ python3 -m unittest discover -s tests -v
 | `status` | 状态 | `status=ongoing` |
 | `ref` | 只看有内推码 | `ref=1` |
 | `pos` | 岗位方向 | `pos=算法` |
+| `applied` | 只看已投 | `applied=1` |
 
 空筛选条件会自动从 URL 中移除。岗位方向选项来自当前数据中的岗位去重列表。
 

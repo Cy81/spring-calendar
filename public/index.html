@@ -9,8 +9,19 @@
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#b65331">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='12' width='48' height='44' rx='8' fill='%23b65331'/%3E%3Crect x='14' y='22' width='36' height='28' rx='3' fill='%23fffdf9'/%3E%3Cpath d='M18 8v12M46 8v12M19 31h8M31 31h8M19 40h8M31 40h8' stroke='%23b65331' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon.svg">
   <title>2027 春招时间线</title>
   <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "2027 春招时间线",
+      "description": "汇总 2027 届春招、秋招、校招时间线与内推码，支持岗位筛选和日历订阅。",
+      "inLanguage": "zh-CN"
+    }
+  </script>
 </head>
 <body>
   <header class="site-header">
@@ -72,6 +83,11 @@
         <span class="switch" aria-hidden="true"></span>
         <span>只看有内推码</span>
       </label>
+      <label class="switch-label" for="only-applied">
+        <input id="only-applied" type="checkbox">
+        <span class="switch" aria-hidden="true"></span>
+        <span>只看已投</span>
+      </label>
       <button class="reset-button" id="reset" type="button">重置筛选</button>
     </section>
 
@@ -87,7 +103,7 @@
 
     <div class="list-heading">
       <h2>招聘时间线</h2>
-      <span id="result-count" aria-live="polite"></span>
+      <div class="result-summary"><span id="result-count" aria-live="polite"></span><span id="applied-count" aria-live="polite"></span></div>
     </div>
     <section class="timeline" id="timeline" aria-live="polite"></section>
     <section class="empty-state" id="empty-state" hidden>
@@ -101,7 +117,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p id="disclaimer">本页信息仅供参考，请以官方招聘公告为准。</p>
-      <a href="#" aria-label="发现信息有误，欢迎提 Issue 纠错">发现信息有误？欢迎提 Issue 纠错 ↗</a>
+      <a href="https://github.com/Cy81/spring-calendar/issues/new?template=company-submission.yml" target="_blank" rel="noopener" aria-label="发现信息有误，欢迎提 Issue 纠错">发现信息有误？欢迎提 Issue 纠错 ↗</a>
     </div>
   </footer>
 

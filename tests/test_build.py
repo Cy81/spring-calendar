@@ -23,20 +23,20 @@ class BuildAndValidateTests(unittest.TestCase):
             [sys.executable, "scripts/validate.py"], cwd=ROOT, capture_output=True, text=True, check=False
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("OK: 9 条记录校验通过", result.stdout)
+        self.assertIn("OK: 13 条记录校验通过", result.stdout)
 
     def test_build_outputs_and_ics(self):
         payload = json.loads((ROOT / "public/data.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(payload["companies"]), 9)
+        self.assertEqual(len(payload["companies"]), 13)
         calendar_path = ROOT / "public/calendar.ics"
         self.assertTrue(calendar_path.exists())
         calendar = calendar_path.read_bytes()
         physical_lines = calendar.split(b"\r\n")
         self.assertTrue(all(len(line) <= 75 for line in physical_lines if line))
         text = calendar.decode("utf-8")
-        self.assertEqual(text.count("BEGIN:VEVENT"), 10)
-        self.assertEqual(text.count("UID:"), 10)
-        self.assertEqual(text.count("BEGIN:VALARM"), 10)
+        self.assertEqual(text.count("BEGIN:VEVENT"), 14)
+        self.assertEqual(text.count("UID:"), 14)
+        self.assertEqual(text.count("BEGIN:VALARM"), 14)
         self.assertIn("EVVM82", text)
         self.assertIn("DTEND;VALUE=DATE:20270601", text)
         for company in payload["companies"]:
