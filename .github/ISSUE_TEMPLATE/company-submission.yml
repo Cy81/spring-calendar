@@ -1,0 +1,53 @@
+name: 提交公司招聘信息
+description: 补充或更正一条招聘时间线记录
+title: "[公司信息] "
+labels: ["data"]
+body:
+  - type: input
+    id: company
+    attributes:
+      label: 公司名
+      placeholder: 例如：某某科技
+    validations:
+      required: true
+  - type: dropdown
+    id: season
+    attributes:
+      label: 招聘季
+      options: [春招, 秋招, 暑期实习, 日常实习]
+    validations:
+      required: true
+  - type: dropdown
+    id: batch
+    attributes:
+      label: 批次
+      options: [提前批, 正式批, 滚动招聘, 实习]
+    validations:
+      required: true
+  - type: input
+    id: start_date
+    attributes:
+      label: 开始日期
+      description: 使用 YYYY-MM-DD 格式
+  - type: input
+    id: end_date
+    attributes:
+      label: 截止日期
+      description: 长期招聘可留空
+  - type: input
+    id: apply_url
+    attributes:
+      label: 投递链接
+  - type: input
+    id: referral_code
+    attributes:
+      label: 内推码
+  - type: input
+    id: source_url
+    attributes:
+      label: 信息来源链接
+  - type: textarea
+    id: note
+    attributes:
+      label: 备注
+      placeholder: 补充岗位、城市或公告中的其他信息
