@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const state = { data: null, today: localDate(new Date()) };
+  const state = { data: null, today: localDate(new Date()), applied: new Set() };
   const elements = {
     headerUpdated: document.getElementById("header-updated"),
     disclaimer: document.getElementById("disclaimer"),
@@ -14,12 +14,14 @@
     status: document.getElementById("status"),
     position: document.getElementById("position"),
     referral: document.getElementById("has-referral"),
+    applied: document.getElementById("only-applied"),
     reset: document.getElementById("reset"),
     emptyReset: document.getElementById("empty-reset"),
     emptyTitle: document.getElementById("empty-title"),
     emptyMessage: document.getElementById("empty-message"),
     copyCalendar: document.getElementById("copy-calendar"),
     feedback: document.getElementById("action-feedback"),
+    appliedCount: document.getElementById("applied-count"),
     total: document.getElementById("stat-total"),
     active: document.getElementById("stat-active"),
     upcoming: document.getElementById("stat-upcoming"),
@@ -40,6 +42,28 @@
 
   function dateValue(value) {
     return localDate(value).getTime();
+  }
+
+  function loadApplied() {
+    try {
+      const value = window.localStorage.getItem("spring-calendar:applied");
+      const ids = JSON.parse(value || "[]");
+      return new Set(Array.isArray(ids) ? ids.filter(function (id) { return typeof id === "string"; }) : []);
+    } catch (error) {
+      return new Set();
+    }
+  }
+
+  function saveApplied() {
+    try {
+      window.localStorage.setItem("spring-calendar:applied", JSON.stringify(Array.from(state.applied)));
+    } catch (error) {
+      // 隐私模式或存储空间受限时静默降级为当前页面内存状态。
+    }
+  }
+
+  function isApplied(companyId) {
+    return state.applied.has(companyId);
   }
 
   function getStatus(company) {
@@ -86,6 +110,7 @@
 
   function renderCard(company) {
     const status = getStatus(company);
+    const applied = isApplied(company.id);
     const referral = company.referral_code || "";
     const cities = (company.cities || []).join("、") || "城市未提供";
     const apply = company.apply_url ? `<a class="text-link" href="${escapeHtml(company.apply_url)}" target="_blank" rel="noopener">去投递 ↗</a>` : "";
@@ -93,15 +118,15 @@
     const referralBlock = referral
       ? `<div class="referral-code"><code>${escapeHtml(referral)}</code><button class="copy-code" type="button" data-code="${escapeHtml(referral)}" aria-label="复制 ${escapeHtml(company.company)} 的内推码">复制</button></div>${company.referral_note ? `<p class="referral-note">${escapeHtml(company.referral_note)}</p>` : ""}`
       : `<p class="no-referral">暂未收集到内推码</p>`;
-    return `<article class="company-card status-${status}">
-      <div class="card-top"><div><h3>${escapeHtml(company.company)}</h3><span class="industry">${escapeHtml(company.industry)}</span></div><span class="status-badge">${statusLabel(company, status)}</span></div>
+    return `<article class="company-card status-${status}${applied ? " is-applied" : ""}">
+      <div class="card-top"><div><h3>${escapeHtml(company.company)}</h3><span class="industry">${escapeHtml(company.industry)}</span>${applied ? '<span class="applied-badge">已投</span>' : ""}</div><span class="status-badge">${statusLabel(company, status)}</span></div>
       <div class="tags">${tagList([company.season, company.batch], "category-tag")}</div>
       <div class="date-row"><span class="date-range">${escapeHtml(dateText(company.start_date))} <b>至</b> ${escapeHtml(dateText(company.end_date))}</span><span class="countdown">${countdown(company, status)}</span></div>
       <div class="detail"><strong>岗位</strong><div class="tags">${tagList(company.positions, "position-tag") || "<span>未提供</span>"}</div></div>
       <div class="detail"><strong>城市</strong><span>${escapeHtml(cities)}</span></div>
       <div class="referral"><strong>内推码</strong>${referralBlock}</div>
       ${(company.events || []).length ? `<ul class="events">${renderEvents(company)}</ul>` : ""}
-      <div class="card-links"><a class="calendar-link" href="ics/${encodeURIComponent(company.id)}.ics" download aria-label="把 ${escapeHtml(company.company)} 加入日历">加入日历</a>${apply}${source}</div>
+      <div class="card-links"><button class="apply-toggle" type="button" data-company-id="${escapeHtml(company.id)}" aria-pressed="${applied}">${applied ? "已投 ✓" : "标记已投"}</button><a class="calendar-link" href="ics/${encodeURIComponent(company.id)}.ics" download aria-label="把 ${escapeHtml(company.company)} 加入日历">加入日历</a>${apply}${source}</div>
       ${company.note ? `<p class="note">${escapeHtml(company.note)}</p>` : ""}
       <p class="card-updated">更新于 ${escapeHtml(company.updated_at || "")}</p>
     </article>`;
@@ -126,7 +151,7 @@
     const keyword = elements.search.value.trim().toLowerCase();
     return state.data.companies.filter(function (company) {
       const searchable = [company.company, company.industry, company.referral_code, ...(company.positions || []), ...(company.cities || [])].join(" ").toLowerCase();
-      return (!keyword || searchable.includes(keyword)) && (!elements.season.value || company.season === elements.season.value) && (!elements.batch.value || company.batch === elements.batch.value) && (!elements.status.value || getStatus(company) === elements.status.value) && (!elements.position.value || (company.positions || []).includes(elements.position.value)) && (!elements.referral.checked || Boolean(company.referral_code));
+      return (!keyword || searchable.includes(keyword)) && (!elements.season.value || company.season === elements.season.value) && (!elements.batch.value || company.batch === elements.batch.value) && (!elements.status.value || getStatus(company) === elements.status.value) && (!elements.position.value || (company.positions || []).includes(elements.position.value)) && (!elements.referral.checked || Boolean(company.referral_code)) && (!elements.applied.checked || isApplied(company.id));
     });
   }
 
@@ -146,9 +171,20 @@
     elements.timeline.innerHTML = companies.map(renderCard).join("");
     elements.empty.hidden = companies.length > 0;
     updateEmptyState(companies.length === 0);
+    const appliedCount = state.data.companies.filter(function (company) { return isApplied(company.id); }).length;
     elements.resultCount.textContent = `显示 ${companies.length} 条`;
+    elements.appliedCount.textContent = `已投 ${appliedCount} 家`;
     document.querySelectorAll(".copy-code").forEach(function (button) {
       button.addEventListener("click", function () { copyText(button.dataset.code, button); });
+    });
+    document.querySelectorAll(".apply-toggle").forEach(function (button) {
+      button.addEventListener("click", function () {
+        const companyId = button.dataset.companyId;
+        if (isApplied(companyId)) state.applied.delete(companyId);
+        else state.applied.add(companyId);
+        saveApplied();
+        render();
+      });
     });
   }
 
@@ -188,6 +224,7 @@
     const position = params.get("pos") || "";
     elements.position.value = Array.from(elements.position.options).some(function (option) { return option.value === position; }) ? position : "";
     elements.referral.checked = params.get("ref") === "1";
+    elements.applied.checked = params.get("applied") === "1";
   }
 
   function updateUrlFromFilters() {
@@ -198,7 +235,8 @@
       batch: elements.batch.value,
       status: elements.status.value,
       ref: elements.referral.checked ? "1" : "",
-      pos: elements.position.value
+      pos: elements.position.value,
+      applied: elements.applied.checked ? "1" : ""
     };
     Object.keys(values).forEach(function (key) {
       if (values[key]) url.searchParams.set(key, values[key]);
@@ -238,7 +276,7 @@
   }
 
   function reset() {
-    elements.search.value = ""; elements.season.value = ""; elements.batch.value = ""; elements.status.value = ""; elements.position.value = ""; elements.referral.checked = false;
+    elements.search.value = ""; elements.season.value = ""; elements.batch.value = ""; elements.status.value = ""; elements.position.value = ""; elements.referral.checked = false; elements.applied.checked = false;
     updateUrlFromFilters();
     render();
   }
@@ -252,12 +290,13 @@
 
   function init(data) {
     state.data = data;
+    state.applied = loadApplied();
     populatePositions();
     restoreFiltersFromUrl();
     elements.headerUpdated.textContent = `数据更新于 ${data.meta.updated_at}（${freshnessText(data.meta.updated_at)}）`;
     elements.disclaimer.textContent = data.meta.disclaimer;
     updateStats(); render();
-    [elements.search, elements.season, elements.batch, elements.status, elements.position, elements.referral].forEach(function (element) { element.addEventListener("input", handleFilterChange); element.addEventListener("change", handleFilterChange); });
+    [elements.search, elements.season, elements.batch, elements.status, elements.position, elements.referral, elements.applied].forEach(function (element) { element.addEventListener("input", handleFilterChange); element.addEventListener("change", handleFilterChange); });
     elements.reset.addEventListener("click", reset); elements.emptyReset.addEventListener("click", reset);
     elements.copyCalendar.addEventListener("click", function () {
       if (window.location.protocol === "file:") { showFeedback("请部署后再用"); return; }
@@ -269,4 +308,10 @@
   else fetch("data.json").then(function (response) { return response.json(); }).then(init).catch(function () {
     elements.timeline.innerHTML = '<p class="load-error">数据加载失败，请刷新页面重试。</p>';
   });
+
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("./sw.js").catch(function () {});
+    });
+  }
 }());
