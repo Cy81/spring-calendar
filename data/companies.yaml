@@ -1,0 +1,179 @@
+meta:
+  title: "2027 春招时间线"
+  year: 2027
+  updated_at: "2026-12-27"
+  disclaimer: "本页信息来自公开渠道整理，仅供参考，请以各公司官方招聘公告为准。"
+
+companies:
+  - id: bytedance-campus-2027
+    company: 字节跳动
+    industry: 互联网
+    season: 秋招
+    batch: 滚动招聘
+    cities: []
+    positions: [研发, 产品, 运营]
+    start_date: "2026-08-03"
+    end_date: "2027-05-31"
+    events:
+      - date: "2027-01-01"
+        title: "投递机会刷新（新增 2 次）"
+    apply_url: https://jobs.bytedance.com/campus
+    referral_code: ""
+    referral_note: ""
+    source_url: https://jobs.bytedance.com/campus/m/page-6272Gc
+    source_type: 官方
+    verified: true
+    updated_at: "2026-12-27"
+    note: "全年开放投递，共 4 次投递机会：2026-08-03 至 2026-12-31 两次，2027-01-01 刷新两次；面向 2026-09 至 2027-08 毕业的学生。"
+
+  - id: sany-2027
+    company: 三一集团
+    industry: 制造/装备
+    season: 秋招
+    batch: 正式批
+    cities: []
+    positions: [研发技术, 计算机及AI, 生产制造, 营销服务, 财务金融]
+    start_date: "2026-11-13"
+    end_date: "2027-01-13"
+    events: []
+    apply_url: "https://sanycampus.zhiye.com/campus/jobs?shareId=f1495f25-997e-4d66-941a-627d79f44b9d&shareSource=2"
+    referral_code: EVVM82
+    referral_note: "网申时填写内推码"
+    source_url: https://cqu.cqbys.com/campus/view/id/740208
+    source_type: 高校就业网
+    verified: true
+    updated_at: "2026-12-27"
+    note: "2026-11-13 发布，就业网标注过期时间 2027-01-13。"
+
+  - id: lenovo-2027
+    company: 联想
+    industry: 硬件/科技
+    season: 秋招
+    batch: 正式批
+    cities: [北京, 上海, 深圳, 天津, 武汉, 成都, 广州, 杭州, 南京, 厦门, 长沙]
+    positions: [技术, 产品与项目, 设计, 市场与销售, 职能, 供应链]
+    start_date: "2026-08-05"
+    end_date: "2026-11-13"
+    events: []
+    apply_url: https://talent.lenovo.com.cn/home
+    referral_code: 2027XZLMYSX
+    referral_note: "简历「从哪儿获知招聘信息」选「联想员工推荐」，填推荐人 itCode"
+    source_url: https://kuangda.jiuyeb.cn/Zhaopin/xiaozhao.html?id=5b6d3618-1da3-1ef5-9935-ce818db87bc9&type=1
+    source_type: 高校就业网
+    verified: true
+    updated_at: "2026-12-27"
+    note: "网申 8 月 5 日启动、11 月 13 日结束；不同学院公告出现过多个内推码，以投递页为准。"
+
+  - id: iflytek-2027
+    company: 科大讯飞
+    industry: 互联网/AI
+    season: 秋招
+    batch: 提前批
+    cities: [合肥, 北京, 西安, 广州, 上海]
+    positions: [算法, 研发, 产品, 营销]
+    start_date: "2026-07-02"
+    end_date: ""
+    events: []
+    apply_url: https://iflytek.zhiye.com/
+    referral_code: ""
+    referral_note: ""
+    source_url: https://ejob.dhu.edu.cn/single/2026/07/02/2607021423534921003320030219103058410002.html
+    source_type: 高校就业网
+    verified: true
+    updated_at: "2026-12-27"
+    note: "2027 届飞星计划 / 飞凡计划秋招提前批，暑期实习同步进行。"
+
+  - id: mihoyo-2027
+    company: 米哈游
+    industry: 游戏
+    season: 秋招
+    batch: 提前批
+    cities: [上海]
+    positions: [技术]
+    start_date: "2026-07-09"
+    end_date: ""
+    events: []
+    apply_url: ""
+    referral_code: ""
+    referral_note: ""
+    source_url: https://m.jfdaily.com/sgh/detail?id=4018064
+    source_type: 新闻媒体
+    verified: true
+    updated_at: "2026-12-27"
+    note: "2027 校园招聘技术提前批启动。"
+
+  - id: sf-tech-2027
+    company: 顺丰科技
+    industry: 物流
+    season: 秋招
+    batch: 提前批
+    cities: []
+    positions: [研发, 算法]
+    start_date: "2026-08-17"
+    end_date: ""
+    events: []
+    apply_url: ""
+    referral_code: ""
+    referral_note: ""
+    source_url: https://job.dlut.edu.cn/frontpage/dlut/html/recruitmentinfoForm.html?positionDetailId=cecceee4540a411898aff93b37348d92
+    source_type: 高校就业网
+    verified: true
+    updated_at: "2026-12-27"
+    note: "2027 届校招提前批（毕业时间 2026-10-01 至 2027-09-30）。"
+
+  - id: aliyun-intern-2027
+    company: 阿里云
+    industry: 互联网/云计算
+    season: 暑期实习
+    batch: 实习
+    cities: [杭州, 北京, 上海, 成都, 广州]
+    positions: [AI应用, AI Agent, AI infra, 研发, 算法, 产品]
+    start_date: "2026-04-28"
+    end_date: ""
+    events: []
+    apply_url: ""
+    referral_code: 1RL7K6K
+    referral_note: "来源公告标注的「数字内推码」"
+    source_url: https://jy.cumtb.edu.cn/Zhaopin/xiaozhao.html?id=36b4bf5b-b42a-2e98-3016-6e086248d756&type=1
+    source_type: 高校就业网
+    verified: true
+    updated_at: "2026-12-27"
+    note: "2027 届实习生招聘，超 8 成 AI 岗，面向 2026-11-01 至 2027-10-31 毕业。"
+
+  - id: cainiao-intern-2027
+    company: 菜鸟集团
+    industry: 物流
+    season: 暑期实习
+    batch: 实习
+    cities: []
+    positions: [技术, 产品, 运营, 物流]
+    start_date: "2026-04-02"
+    end_date: ""
+    events: []
+    apply_url: ""
+    referral_code: 2T4M03V4
+    referral_note: ""
+    source_url: https://jyzdzx.gzmtu.edu.cn/info/1056/8324.htm
+    source_type: 高校就业网
+    verified: true
+    updated_at: "2026-12-27"
+    note: "2027 届实习生招聘，阿里各业务共享笔试&测评成绩。"
+
+  - id: baidu-intern-2027
+    company: 百度
+    industry: 互联网/AI
+    season: 暑期实习
+    batch: 实习
+    cities: [北京, 成都, 上海, 武汉, 广州, 深圳, 杭州, 大连, 西安, 香港, 重庆]
+    positions: [技术, 产品, 专业服务, 政企解决方案]
+    start_date: "2026-03-19"
+    end_date: ""
+    events: []
+    apply_url: ""
+    referral_code: IS9FH9
+    referral_note: "内推链接填 recommendCode=IS9FH9"
+    source_url: https://ejob.dhu.edu.cn/single/2026/03/19/2603191050413532495520030219103058410002.html
+    source_type: 高校就业网
+    verified: true
+    updated_at: "2026-12-27"
+    note: "2027 届暑期实习，面向 2026-09 至 2027-08 毕业。"
