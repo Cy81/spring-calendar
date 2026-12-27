@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="汇总 2027 届春招、秋招、校招时间线与内推码，支持岗位筛选和日历订阅。">
+  <meta property="og:title" content="2027 春招时间线">
+  <meta property="og:description" content="汇总 2027 届春招、秋招、校招时间线与内推码，一键筛选并订阅日历。">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#b65331">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='12' width='48' height='44' rx='8' fill='%23b65331'/%3E%3Crect x='14' y='22' width='36' height='28' rx='3' fill='%23fffdf9'/%3E%3Cpath d='M18 8v12M46 8v12M19 31h8M31 31h8M19 40h8M31 40h8' stroke='%23b65331' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <title>2027 春招时间线</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <p class="eyebrow">2027 届校园招聘信息汇总</p>
+        <h1>2027 春招时间线</h1>
+        <p class="subtitle">汇总 2027 届春招/校招时间线与内推码，一键订阅日历</p>
+        <p class="updated" id="header-updated">数据更新于：加载中</p>
+      </div>
+      <div class="header-actions">
+        <a class="button button-primary" href="calendar.ics" download aria-label="订阅或下载全部日历">📅 订阅/下载日历</a>
+        <button class="button button-secondary" id="copy-calendar" type="button" aria-label="复制订阅链接">复制订阅链接</button>
+        <span class="action-feedback" id="action-feedback" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="stats" aria-label="招聘统计">
+      <div class="stat"><strong id="stat-total">0</strong><span>共收录</span></div>
+      <div class="stat stat-active"><strong id="stat-active">0</strong><span>进行中</span></div>
+      <div class="stat stat-upcoming"><strong id="stat-upcoming">0</strong><span>即将开始</span></div>
+      <div class="stat stat-ended"><strong id="stat-ended">0</strong><span>已结束</span></div>
+    </section>
+
+    <section class="filters" aria-label="筛选时间线">
+      <div class="search-wrap">
+        <label for="search">搜索公司、岗位、城市或内推码</label>
+        <input id="search" type="search" placeholder="例如：算法、上海、EVVM82" autocomplete="off">
+      </div>
+      <div class="select-wrap">
+        <label for="season">招聘季</label>
+        <select id="season">
+          <option value="">全部</option>
+          <option>春招</option><option>秋招</option><option>暑期实习</option><option>日常实习</option>
+        </select>
+      </div>
+      <div class="select-wrap">
+        <label for="batch">批次</label>
+        <select id="batch">
+          <option value="">全部</option>
+          <option>提前批</option><option>正式批</option><option>滚动招聘</option><option>实习</option>
+        </select>
+      </div>
+      <div class="select-wrap">
+        <label for="status">状态</label>
+        <select id="status">
+          <option value="">全部</option>
+          <option value="ongoing">进行中</option><option value="upcoming">即将开始</option><option value="ended">已结束</option>
+        </select>
+      </div>
+      <div class="select-wrap">
+        <label for="position">岗位方向</label>
+        <select id="position"><option value="">全部</option></select>
+      </div>
+      <label class="switch-label" for="has-referral">
+        <input id="has-referral" type="checkbox">
+        <span class="switch" aria-hidden="true"></span>
+        <span>只看有内推码</span>
+      </label>
+      <button class="reset-button" id="reset" type="button">重置筛选</button>
+    </section>
+
+    <details class="subscribe-help">
+      <summary>📅 如何订阅日历？</summary>
+      <div class="subscribe-content">
+        <p><strong>iPhone / iPad</strong>　Safari 打开本页，点击「订阅/下载日历」后在「日历」App 中查看。也可以复制订阅链接，在日历 App 中选择「添加日历账户 → 其他 → 添加已订阅的日历」。</p>
+        <p><strong>Android</strong>　打开 Google 日历，选择「设置 → 添加日历 → 通过网址添加」，粘贴本页订阅链接。</p>
+        <p><strong>Outlook / 电脑</strong>　双击下载的 <code>calendar.ics</code> 导入，或选择「添加日历 → 从 Web 订阅」。</p>
+        <p class="subscribe-note">提示：部署到 GitHub Pages 后，「复制订阅链接」得到的网址，或将 <code>https://</code> 换成 <code>webcal://</code>，可以直接粘贴订阅，数据更新会自动同步。日历里的每条记录都会提前 1 天提醒。</p>
+      </div>
+    </details>
+
+    <div class="list-heading">
+      <h2>招聘时间线</h2>
+      <span id="result-count" aria-live="polite"></span>
+    </div>
+    <section class="timeline" id="timeline" aria-live="polite"></section>
+    <section class="empty-state" id="empty-state" hidden>
+      <div class="empty-icon">⌕</div>
+      <h2 id="empty-title">没有符合条件的记录</h2>
+      <p id="empty-message">试试调整关键词或清除筛选条件。</p>
+      <button class="button button-secondary" id="empty-reset" type="button">重置筛选</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p id="disclaimer">本页信息仅供参考，请以官方招聘公告为准。</p>
+      <a href="#" aria-label="发现信息有误，欢迎提 Issue 纠错">发现信息有误？欢迎提 Issue 纠错 ↗</a>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
